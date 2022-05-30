@@ -1,7 +1,7 @@
 @file:Suppress("UNUSED_VARIABLE")
 
 plugins {
-    kotlin("multiplatform") version "1.6.20-M1"
+    kotlin("multiplatform") version "1.6.21"
     application
 }
 
@@ -9,16 +9,19 @@ repositories {
     mavenCentral()
 }
 
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(11))
+}
+
 kotlin {
     jvm {
         compilations.all {
             kotlinOptions {
-                jvmTarget = "1.8"
                 freeCompilerArgs += listOf("-Xcontext-receivers")
             }
         }
-        withJava()
     }
+
     sourceSets {
         val jvmMain by getting
         val jvmTest by getting
