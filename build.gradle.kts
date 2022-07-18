@@ -1,7 +1,7 @@
 @file:Suppress("UNUSED_VARIABLE")
 
 plugins {
-    kotlin("multiplatform") version "1.6.21"
+    kotlin("multiplatform") version "1.7.10"
     application
 }
 
@@ -15,16 +15,22 @@ java {
 
 kotlin {
     jvm {
-        compilations.all {
-            kotlinOptions {
-                freeCompilerArgs += listOf("-Xcontext-receivers")
-            }
-        }
+        withJava() // WORKAROUND https://youtrack.jetbrains.com/issue/KT-42683 – "Could not find or load main class"
+    }
+
+    js(IR) {
+        browser()
     }
 
     sourceSets {
-        val jvmMain by getting
-        val jvmTest by getting
+        val jvmMain by getting {
+            dependencies {
+            }
+        }
+        val jsMain by getting {
+            dependencies {
+            }
+        }
     }
 }
 
