@@ -1,7 +1,8 @@
 @file:Suppress("UNUSED_VARIABLE")
 
 plugins {
-    kotlin("multiplatform") version "1.7.10"
+    id("de.infix.gradle-plugins.kotlin-multiplatform-js") version "0.1.4"
+    kotlin("multiplatform")
     application
 }
 
@@ -9,16 +10,16 @@ repositories {
     mavenCentral()
 }
 
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(11))
-}
-
 kotlin {
+    jvmToolchain(11)
+
     jvm {
         withJava() // WORKAROUND https://youtrack.jetbrains.com/issue/KT-42683 – "Could not find or load main class"
     }
 
     js(IR) {
+        useCommonJs()
+        binaries.executable()
         browser()
     }
 
