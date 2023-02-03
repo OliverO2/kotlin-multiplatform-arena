@@ -1,8 +1,8 @@
 @file:Suppress("UNUSED_VARIABLE")
 
 plugins {
-    id("de.infix.gradle-plugins.kotlin-multiplatform-js") version "0.1.4"
     kotlin("multiplatform")
+    id("de.infix.gradle-plugins.kotlin-multiplatform-js") version "0.2.0"
     application
 }
 
