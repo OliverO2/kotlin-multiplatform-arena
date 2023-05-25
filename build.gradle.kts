@@ -1,8 +1,8 @@
 @file:Suppress("UNUSED_VARIABLE")
 
 plugins {
-    kotlin("multiplatform")
-    id("de.infix.gradle-plugins.kotlin-multiplatform-js") version "0.2.0"
+    kotlin("multiplatform") version "1.9.0-Beta"
+    kotlin("plugin.serialization") version "1.9.0-Beta"
     application
 }
 
@@ -17,19 +17,10 @@ kotlin {
         withJava() // WORKAROUND https://youtrack.jetbrains.com/issue/KT-42683 – "Could not find or load main class"
     }
 
-    js(IR) {
-        useCommonJs()
-        binaries.executable()
-        browser()
-    }
-
     sourceSets {
-        val jvmMain by getting {
+        val commonMain by getting {
             dependencies {
-            }
-        }
-        val jsMain by getting {
-            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-serialization-protobuf:1.5.1")
             }
         }
     }
