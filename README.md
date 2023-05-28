@@ -1,40 +1,72 @@
-### [1.9.0-Beta] Serialization: NPE at run time obtaining a serializer for a sealed class with a generic self-referencing property
+### Serialization: NPE at run time when accessing a delegating property of a deserialized object
 
 With Kotlin 1.9.0-Beta, the following code fails at runtime:
 
 ```kotlin
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import kotlin.reflect.KProperty
 
 @Serializable
-class LazyReference<SpecificReferenceable> {
-    var target: SpecificReferenceable? = null
+open class LazyReference<Target> {
+    private var target: Target? = null
+
+    operator fun getValue(thisRef: Any?, property: KProperty<*>): Target? {
+        return target
+    }
+
+    operator fun setValue(thisRef: Any?, property: KProperty<*>, value: Target?) {
+        target = value
+    }
 }
 
 @Serializable
-sealed class MyReferenceable {
-    var successor = LazyReference<MyReferenceable>()
+class SimpleClass(val content: String)
+
+@Serializable
+class ClassWithDelegate(val id: String) {
+
+    private var _component = LazyReference<SimpleClass>()
+    var component: SimpleClass? by _component // <- NPE accessing property of deserialized object
+
+    constructor(
+        id: String,
+        component: SimpleClass?
+    ) : this(id) {
+        this.component = component
+    }
 }
 
 fun main() {
-    println("Hello from jvmMain – ${MyReferenceable.serializer()}")
+    val json = Json {}
+    val originalComponent = ClassWithDelegate("id", SimpleClass("content"))
+    val encodedComponent = json.encodeToString(originalComponent)
+    val decodedComponent = json.decodeFromString<ClassWithDelegate>(encodedComponent)
+    assert(decodedComponent.component?.content == originalComponent.component?.content)
 }
 ```
 
 Stack trace:
 ``` 
-> Task :run FAILED
-2 actionable tasks: 2 executed
-Exception in thread "main" java.lang.ExceptionInInitializerError
-	at MainKt.main(Main.kt:15)
+Exception in thread "main" java.lang.NullPointerException
+	at ClassWithDelegate.getComponent(Main.kt:26)
+	at MainKt.main(Main.kt:46)
 	at MainKt.main(Main.kt)
-Caused by: java.lang.NullPointerException
-	at MyReferenceable$Companion.get$cachedSerializer(Main.kt:9)
-	at MyReferenceable$Companion.serializer(Main.kt:9)
-	at MyReferenceable.<clinit>(Main.kt:9)
-	... 2 more
 ```
 
-The code was doing fine with Kotlin 1.8.10.
+### Observations
+
+* Examining the object state in the debugger right before the NPE is thrown shows that `component$delegate = null`. It seems that the delegate itself is not constructed correctly during deserialization.
+
+* The code is doing fine with Kotlin 1.8.21.
+
+* A possible workaround with 1.9.0-Beta is to replace the delegating property with explicit getter and setter:
+    ```kotlin
+        var component: SimpleReferenceable?
+            get() = _component.getValue(this, ::component)
+            set(value) = _component.setValue(this, ::component, value)
+    ``` 
 
 ### To reproduce
 
