@@ -1,14 +1,6 @@
-@file:Suppress("UNUSED_VARIABLE")
-
 plugins {
-    kotlin("multiplatform") version "1.9.0-Beta"
-    kotlin("plugin.serialization") version "1.9.0-Beta"
+    kotlin("multiplatform")
     application
-}
-
-repositories {
-    mavenLocal()
-    mavenCentral()
 }
 
 kotlin {
@@ -21,7 +13,6 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
             }
         }
     }
