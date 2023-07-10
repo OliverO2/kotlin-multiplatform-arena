@@ -1,6 +1,6 @@
 pluginManagement {
     plugins {
-        kotlin("multiplatform") version "1.9.0-RC" apply false
+        kotlin("multiplatform") version "1.9.0" apply false
     }
 }
 
