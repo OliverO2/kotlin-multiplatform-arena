@@ -1,13 +1,24 @@
+import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
+
 plugins {
-    kotlin("multiplatform")
-    application
+    alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
+    alias(libs.plugins.de.infix.gradle.plugins.kotlin.multiplatform.js)
+    alias(libs.plugins.io.kotest.multiplatform)
 }
 
 kotlin {
     jvmToolchain(11)
 
     jvm {
-        withJava() // WORKAROUND https://youtrack.jetbrains.com/issue/KT-42683 – "Could not find or load main class"
+        mainRun {
+            mainClass = "MainKt"
+        }
+    }
+
+    js {
+        browser()
+        nodejs()
+        binaries.executable()
     }
 
     sourceSets {
@@ -15,9 +26,58 @@ kotlin {
             dependencies {
             }
         }
+
+        val commonTest by getting {
+            dependencies {
+                // implementation(kotlin("test"))
+                implementation(libs.io.kotest.kotest.assertions.core)
+                implementation(libs.io.kotest.kotest.framework.engine)
+            }
+        }
+
+        val jvmTest by getting {
+            dependencies {
+                // implementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.debug)
+                implementation(libs.io.kotest.kotest.runner.junit5)
+            }
+        }
     }
 }
 
-application {
-    mainClass.set("MainKt")
+tasks.withType<Test>().configureEach {
+    // https://docs.gradle.org/current/userguide/java_testing.html
+    // NOTE: Tests launched via the Kotest IntelliJ plugin will ignore the Gradle configuration.
+    // https://kotest.io/docs/intellij/intellij-properties.html
+    useJUnitPlatform()
+    maxHeapSize = "8G"
+}
+
+tasks {
+    register("sourceSetDependencies") {
+        group = "help"
+        doLast {
+            println("---\ntitle: Source Set Dependencies\n---\nclassDiagram")
+            val dependersDependees = HashMap<KotlinSourceSet, HashSet<KotlinSourceSet>>()
+            for (target in kotlin.targets.sortedBy { it.name }) {
+                for (compilation in target.compilations) {
+                    if (target.platformType.name != "common") {
+                        println("  class ${compilation.defaultSourceSet.name}")
+                        println(
+                            "  ${compilation.defaultSourceSet.name}" +
+                                " : ${target.platformType.name}[${compilation.name}] target"
+                        )
+                    }
+                    for (dependeeSourceSet in compilation.allKotlinSourceSets.sortedBy { it.name }) {
+                        for (dependerSourceSet in dependeeSourceSet.dependsOn.sortedBy { it.name }) {
+                            if (dependersDependees[dependerSourceSet]?.contains(dependeeSourceSet) != true) {
+                                dependersDependees.computeIfAbsent(dependerSourceSet) { HashSet() }
+                                    .add(dependeeSourceSet)
+                                println("    ${dependerSourceSet.name} <|-- ${dependeeSourceSet.name}")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

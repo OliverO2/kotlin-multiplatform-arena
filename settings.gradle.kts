@@ -1,7 +1,6 @@
-pluginManagement {
-    plugins {
-        kotlin("multiplatform") version "1.9.20" apply false
-    }
+plugins {
+    // https://github.com/Splitties/refreshVersions/releases
+    id("de.fayard.refreshVersions") version "0.60.3"
 }
 
 @Suppress("UnstableApiUsage")
@@ -9,15 +8,13 @@ dependencyResolutionManagement {
     pluginManagement {
         repositories {
             gradlePluginPortal()
-            kotlinDevelopmentRepositories()
-            composeDevelopmentRepositories()
+            localDevelopmentRepositories()
         }
     }
     repositories {
         google()
         mavenCentral()
-        kotlinDevelopmentRepositories()
-        composeDevelopmentRepositories()
+        localDevelopmentRepositories()
     }
 }
 
@@ -37,6 +34,12 @@ fun RepositoryHandler.composeDevelopmentRepositories() {
 fun RepositoryHandler.localDevelopmentRepositories() {
     maven(url = "${System.getenv("HOME")!!}/.m2/local-repository")
     mavenLocal()
+}
+
+refreshVersions {
+    featureFlags {
+        enable(de.fayard.refreshVersions.core.FeatureFlag.LIBS)
+    }
 }
 
 rootProject.name = "kotlin-multiplatform-arena"
