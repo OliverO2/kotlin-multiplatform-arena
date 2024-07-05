@@ -1,4 +1,7 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
+import org.jetbrains.kotlin.gradle.targets.js.dsl.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
@@ -10,15 +13,33 @@ kotlin {
     jvmToolchain(11)
 
     jvm {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
         mainRun {
             mainClass = "MainKt"
         }
     }
 
     js {
+        binaries.executable()
         browser()
         nodejs()
+    }
+
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
         binaries.executable()
+        browser {
+            commonWebpackConfig {
+                devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
+                    static = (static ?: mutableListOf()).apply {
+                        // Serve sources to debug inside browser
+                        add(project.rootDir.path)
+                        add(project.projectDir.path + "/commonMain/")
+                    }
+                }
+            }
+        }
+        nodejs()
     }
 
     sourceSets {
@@ -29,9 +50,9 @@ kotlin {
 
         val commonTest by getting {
             dependencies {
-                // implementation(kotlin("test"))
+                implementation(kotlin("test"))
                 implementation(libs.io.kotest.kotest.assertions.core)
-                implementation(libs.io.kotest.kotest.framework.engine)
+                // implementation(libs.io.kotest.kotest.framework.engine)
             }
         }
 
