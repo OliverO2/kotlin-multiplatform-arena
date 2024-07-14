@@ -4,38 +4,15 @@
 
 # https://github.com/kotest/kotest/releases
 io-kotest = "5.9.1"
-##     ⬆ = "5.10.0.1452-SNAPSHOT"
-##     ⬆ = "5.10.0.1453-SNAPSHOT"
-##     ⬆ = "5.10.0.1454-SNAPSHOT"
-##     ⬆ = "5.10.0.1455-SNAPSHOT"
-##     ⬆ = "5.10.0.1456-SNAPSHOT"
-##     ⬆ = "5.10.0.1457-SNAPSHOT"
-##     ⬆ = "5.10.0.1458-SNAPSHOT"
-##     ⬆ = "5.10.0.1459-SNAPSHOT"
-##     ⬆ = "5.10.0.1460-SNAPSHOT"
-##     ⬆ = "5.10.0.1461-SNAPSHOT"
-##     ⬆ = "5.10.0.1462-SNAPSHOT"
-##     ⬆ = "5.10.0.1463-SNAPSHOT"
-##     ⬆ = "5.10.0.1464-SNAPSHOT"
-##     ⬆ = "5.10.0.1466-SNAPSHOT"
-##     ⬆ = "5.10.0.1469-SNAPSHOT"
-##     ⬆ = "5.10.0.1470-SNAPSHOT"
-##     ⬆ = "5.10.0.1472-SNAPSHOT"
-##     ⬆ = "5.10.0.1473-SNAPSHOT"
-##     ⬆ = "5.10.0.1474-SNAPSHOT"
-##     ⬆ = "5.10.0.1475-SNAPSHOT"
-##     ⬆ = "5.10.0.1476-SNAPSHOT"
-##     ⬆ = "5.10.0.1477-SNAPSHOT"
-##     ⬆ = "5.10.0.1478-SNAPSHOT"
-##     ⬆ = "5.10.0.1479-SNAPSHOT"
-##     ⬆ = "5.10.0.1480-SNAPSHOT"
-##     ⬆ = "5.10.0.1481-SNAPSHOT"
 io-kotest-gradle-plugin = "5.9.1"
 
 # https://github.com/JetBrains/kotlin/releases
 # Check Compose Multiplatform compatibility before upgrading the Kotlin version:
 # https://github.com/JetBrains/compose-jb/blob/master/VERSIONING.md#kotlin-compatibility
 org-jetbrains-kotlin = "2.0.0"
+##                ⬆ = "2.0.10-RC"
+##                ⬆ = "2.0.20-Beta1"
+##                ⬆ = "2.0.20-Beta2"
 
 [libraries]
 
@@ -45,8 +22,6 @@ io-kotest-kotest-framework-engine = { module = "io.kotest:kotest-framework-engin
 io-kotest-kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "io-kotest" }
 
 [plugins]
-
-de-infix-gradle-plugins-kotlin-multiplatform-js = "de.infix.gradle-plugins.kotlin-multiplatform-js:0.4.3"
 
 io-kotest-multiplatform = { id = "io.kotest.multiplatform", version.ref = "io-kotest-gradle-plugin" }
 org-jetbrains-kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "org-jetbrains-kotlin" }

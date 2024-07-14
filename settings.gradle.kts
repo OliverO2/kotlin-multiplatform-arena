@@ -19,8 +19,8 @@ dependencyResolutionManagement {
 }
 
 fun RepositoryHandler.specialRepositories() {
-    maven(url = "${System.getenv("HOME")!!}/.m2/local-repository")
-    mavenLocal()
+    // maven(url = "${System.getenv("HOME")!!}/.m2/local-repository")
+    // mavenLocal()
 
     // maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/bootstrap")
     // maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev")
@@ -28,15 +28,15 @@ fun RepositoryHandler.specialRepositories() {
     // maven("https://maven.pkg.jetbrains.space/public/p/kotlinx-coroutines/maven")
     // maven("https://maven.pkg.jetbrains.space/kotlin/p/wasm/experimental")
 
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
+    // maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
     // maven("https://androidx.dev/storage/compose-compiler/repository/")
 
     // Kotest snapshot versions and dates (NOTE: The Kotest Gradle plugin is not published with snapshots):
     // https://s01.oss.sonatype.org/content/repositories/snapshots/io/kotest/kotest-framework-engine/
-    maven("https://s01.oss.sonatype.org/content/repositories/snapshots/") {
-        name = "MavenCentralSnapshots"
-        mavenContent { snapshotsOnly() }
-    }
+    // maven("https://s01.oss.sonatype.org/content/repositories/snapshots/") {
+    //     name = "MavenCentralSnapshots"
+    //     mavenContent { snapshotsOnly() }
+    // }
 }
 
 refreshVersions {

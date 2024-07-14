@@ -5,7 +5,6 @@ import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
-    alias(libs.plugins.de.infix.gradle.plugins.kotlin.multiplatform.js)
     alias(libs.plugins.io.kotest.multiplatform)
 }
 
