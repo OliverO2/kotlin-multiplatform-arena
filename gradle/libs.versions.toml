@@ -15,9 +15,7 @@ io-kotest-gradle-plugin = "6.0.0.M1"
 # https://github.com/JetBrains/kotlin/releases
 # Check Compose Multiplatform compatibility before upgrading the Kotlin version:
 # https://github.com/JetBrains/compose-jb/blob/master/VERSIONING.md#kotlin-compatibility
-org-jetbrains-kotlin = "2.0.20"
-##                ⬆ = "2.0.21-RC"
-##                ⬆ = "2.1.0-Beta1"
+org-jetbrains-kotlin = "2.1.0"
 
 [libraries]
 
