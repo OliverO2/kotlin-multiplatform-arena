@@ -2,24 +2,19 @@
 
 [plugins]
 
-io-kotest-multiplatform = { id = "io.kotest.multiplatform", version.ref = "io-kotest-gradle-plugin" }
+com-gradleup-compat-patrouille = { id = "com.gradleup.compat.patrouille", version.ref = "com-gradleup-compat-patrouille" }
+
 org-jetbrains-kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "org-jetbrains-kotlin" }
 
 [versions]
 
-# https://github.com/kotest/kotest/releases
-io-kotest = "5.9.1"
-##     ⬆ = "6.0.0.M1"
-io-kotest-gradle-plugin = "6.0.0.M1"
+# Target JDK version for Kotlin and Java compilations
+jdk = "11"
+
+# https://github.com/GradleUp/compat-patrouille/releases
+com-gradleup-compat-patrouille = "0.0.0"
 
 # https://github.com/JetBrains/kotlin/releases
 # Check Compose Multiplatform compatibility before upgrading the Kotlin version:
 # https://github.com/JetBrains/compose-jb/blob/master/VERSIONING.md#kotlin-compatibility
-org-jetbrains-kotlin = "2.1.0"
-
-[libraries]
-
-io-kotest-kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "io-kotest" }
-io-kotest-kotest-extensions-blockhound = { module = "io.kotest:kotest-extensions-blockhound", version.ref = "io-kotest" }
-io-kotest-kotest-framework-engine = { module = "io.kotest:kotest-framework-engine", version.ref = "io-kotest" }
-io-kotest-kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "io-kotest" }
+org-jetbrains-kotlin = "2.2.0"

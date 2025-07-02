@@ -1,43 +1,24 @@
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
-
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
-    alias(libs.plugins.io.kotest.multiplatform)
+    alias(libs.plugins.com.gradleup.compat.patrouille)
+}
+
+compatPatrouille {
+    java(project.versionFromCatalog("jdk").toInt())
+    kotlin(project.versionFromCatalog("org.jetbrains.kotlin"))
 }
 
 kotlin {
-    jvmToolchain(11)
-
+    compilerOptions {
+        freeCompilerArgs.add("-Xcontext-parameters")
+    }
     jvm {
-        @OptIn(ExperimentalKotlinGradlePluginApi::class)
-        mainRun {
-            mainClass = "MainKt"
-        }
-    }
-
-    js {
-        binaries.executable()
-        browser()
-        nodejs()
-    }
-
-    @OptIn(ExperimentalWasmDsl::class)
-    wasmJs {
-        binaries.executable()
-        browser {
-            commonWebpackConfig {
-                devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
-                    static = (static ?: mutableListOf()).apply {
-                        // Serve sources to debug inside browser
-                        add(project.rootDir.path)
-                        add(project.projectDir.path + "/commonMain/")
-                    }
-                }
+        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+        binaries {
+            executable {
+                mainClass.set("MainKt")
             }
         }
-        nodejs()
     }
 
     sourceSets {
@@ -49,24 +30,10 @@ kotlin {
         commonTest {
             dependencies {
                 implementation(kotlin("test"))
-                implementation(libs.io.kotest.kotest.assertions.core)
-                implementation(libs.io.kotest.kotest.framework.engine)
-            }
-        }
-
-        jvmTest {
-            dependencies {
-                // implementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.debug)
-                implementation(libs.io.kotest.kotest.runner.junit5)
             }
         }
     }
 }
 
-tasks.withType<Test>().configureEach {
-    // https://docs.gradle.org/current/userguide/java_testing.html
-    // NOTE: Tests launched via the Kotest IntelliJ plugin will ignore the Gradle configuration.
-    // https://kotest.io/docs/intellij/intellij-properties.html
-    useJUnitPlatform()
-    maxHeapSize = "8G"
-}
+fun Project.versionFromCatalog(alias: String): String =
+    the<VersionCatalogsExtension>().named("libs").findVersion(alias).get().displayName
