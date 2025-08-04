@@ -1,6 +1,7 @@
 plugins {
     // https://github.com/Splitties/refreshVersions/releases
-    id("de.fayard.refreshVersions") version "0.60.5"
+    // WORKAROUND Gradle 9 incompatibility – https://github.com/Splitties/refreshVersions/issues/735
+    // id("de.fayard.refreshVersions") version "0.60.5"
 }
 
 @Suppress("UnstableApiUsage")
@@ -26,10 +27,11 @@ fun RepositoryHandler.specialRepositories() {
     // google()
 }
 
-refreshVersions {
-    featureFlags {
-        enable(de.fayard.refreshVersions.core.FeatureFlag.LIBS)
-    }
-}
+// WORKAROUND Gradle 9 incompatibility – https://github.com/Splitties/refreshVersions/issues/735
+// refreshVersions {
+//     featureFlags {
+//         enable(de.fayard.refreshVersions.core.FeatureFlag.LIBS)
+//     }
+// }
 
 rootProject.name = "kotlin-multiplatform-arena"
