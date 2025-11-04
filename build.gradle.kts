@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
     alias(libs.plugins.com.gradleup.compat.patrouille)
+    alias(libs.plugins.de.infix.testBalloon)
 }
 
 compatPatrouille {
@@ -29,6 +30,9 @@ kotlin {
 
         commonTest {
             dependencies {
+                dependencies {
+                    implementation(libs.de.infix.testBalloon.framework.core)
+                }
                 implementation(kotlin("test"))
             }
         }

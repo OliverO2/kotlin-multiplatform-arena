@@ -4,7 +4,15 @@
 
 com-gradleup-compat-patrouille = { id = "com.gradleup.compat.patrouille", version.ref = "com-gradleup-compat-patrouille" }
 
+de-infix-testBalloon = { id = "de.infix.testBalloon", version.ref = "de-infix-testBalloon" }
+
 org-jetbrains-kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "org-jetbrains-kotlin" }
+
+org-jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "org-jetbrains-kotlin" }
+
+[libraries]
+
+de-infix-testBalloon-framework-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "de-infix-testBalloon" }
 
 [versions]
 
@@ -13,6 +21,8 @@ jdk = "11"
 
 # https://github.com/GradleUp/compat-patrouille/releases
 com-gradleup-compat-patrouille = "0.1.0"
+
+de-infix-testBalloon = "0.7.0-K2.2.21"
 
 # https://github.com/JetBrains/kotlin/releases
 # Check Compose Multiplatform compatibility before upgrading the Kotlin version:
