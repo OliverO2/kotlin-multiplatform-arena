@@ -1,3 +1,6 @@
+import de.infix.testBalloon.framework.shared.internal.DebugLevel
+import de.infix.testBalloon.framework.shared.internal.TestBalloonInternalApi
+
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
     alias(libs.plugins.com.gradleup.compat.patrouille)
@@ -13,6 +16,7 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.add("-Xcontext-parameters")
     }
+
     jvm {
         @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
         binaries {
@@ -22,6 +26,8 @@ kotlin {
         }
     }
 
+    linuxX64()
+
     sourceSets {
         commonMain {
             dependencies {
@@ -30,9 +36,7 @@ kotlin {
 
         commonTest {
             dependencies {
-                dependencies {
-                    implementation(libs.de.infix.testBalloon.framework.core)
-                }
+                implementation(libs.de.infix.testBalloon.framework.core)
                 implementation(kotlin("test"))
             }
         }
@@ -41,3 +45,8 @@ kotlin {
 
 fun Project.versionFromCatalog(alias: String): String =
     the<VersionCatalogsExtension>().named("libs").findVersion(alias).get().displayName
+
+testBalloon {
+    @OptIn(TestBalloonInternalApi::class)
+    debugLevel = DebugLevel.DISCOVERY
+}
