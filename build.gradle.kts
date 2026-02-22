@@ -28,6 +28,10 @@ kotlin {
 
     linuxX64()
 
+    js {
+        nodejs()
+    }
+
     sourceSets {
         commonMain {
             dependencies {
@@ -47,6 +51,6 @@ fun Project.versionFromCatalog(alias: String): String =
     the<VersionCatalogsExtension>().named("libs").findVersion(alias).get().displayName
 
 testBalloon {
-    @OptIn(TestBalloonInternalApi::class)
-    debugLevel = DebugLevel.DISCOVERY
+    // @OptIn(TestBalloonInternalApi::class)
+    // debugLevel = DebugLevel.DISCOVERY
 }

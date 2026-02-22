@@ -22,9 +22,9 @@ jdk = "11"
 # https://github.com/GradleUp/compat-patrouille/releases
 com-gradleup-compat-patrouille = "0.1.0"
 
-de-infix-testBalloon = "0.8.0-K2.3.0"
+de-infix-testBalloon = "0.8.2-K2.3.20-Beta1"
 
 # https://github.com/JetBrains/kotlin/releases
 # Check Compose Multiplatform compatibility before upgrading the Kotlin version:
 # https://github.com/JetBrains/compose-jb/blob/master/VERSIONING.md#kotlin-compatibility
-org-jetbrains-kotlin = "2.3.0"
+org-jetbrains-kotlin = "2.3.20-RC"
