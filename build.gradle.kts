@@ -1,13 +1,14 @@
-import de.infix.testBalloon.framework.shared.internal.DebugLevel
-import de.infix.testBalloon.framework.shared.internal.TestBalloonInternalApi
+@file:OptIn(ExperimentalWasmDsl::class)
+
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
-    alias(libs.plugins.com.gradleup.compat.patrouille)
+    alias(libs.plugins.com.gradleup.tapmoc)
     alias(libs.plugins.de.infix.testBalloon)
 }
 
-compatPatrouille {
+tapmoc {
     java(project.versionFromCatalog("jdk").toInt())
     kotlin(project.versionFromCatalog("org.jetbrains.kotlin"))
 }
@@ -30,6 +31,16 @@ kotlin {
 
     js {
         nodejs()
+        browser()
+    }
+
+    wasmJs {
+        nodejs()
+        browser()
+    }
+
+    wasmWasi {
+        nodejs()
     }
 
     sourceSets {
@@ -49,8 +60,3 @@ kotlin {
 
 fun Project.versionFromCatalog(alias: String): String =
     the<VersionCatalogsExtension>().named("libs").findVersion(alias).get().displayName
-
-testBalloon {
-    // @OptIn(TestBalloonInternalApi::class)
-    // debugLevel = DebugLevel.DISCOVERY
-}
