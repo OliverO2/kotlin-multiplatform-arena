@@ -1,10 +1,12 @@
 @file:OptIn(ExperimentalWasmDsl::class)
 
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
     alias(libs.plugins.com.gradleup.tapmoc)
+    alias(libs.plugins.org.jetbrains.kotlin.plugin.power.assert)
     alias(libs.plugins.de.infix.testBalloon)
 }
 
