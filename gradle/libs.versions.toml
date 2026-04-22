@@ -5,12 +5,12 @@
 # Target JDK version for Kotlin and Java compilations
 jdk = "11"
 
-de-infix-testBalloon = "0.8.4-K2.4.0-dev-SNAPSHOT"
+de-infix-testBalloon = "0.8.4-K2.4.0-Beta1"
 
 # https://github.com/JetBrains/kotlin/releases
 # Check Compose Multiplatform compatibility before upgrading the Kotlin version:
 # https://github.com/JetBrains/compose-jb/blob/master/VERSIONING.md#kotlin-compatibility
-org-jetbrains-kotlin = "2.4.0-dev-6891"
+org-jetbrains-kotlin = "2.4.0-Beta2"
 
 [libraries]
 
