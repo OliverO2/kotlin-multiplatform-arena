@@ -1,64 +1,11 @@
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
-    alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
-    alias(libs.plugins.com.gradleup.tapmoc)
-    alias(libs.plugins.org.jetbrains.kotlin.plugin.power.assert)
-    alias(libs.plugins.de.infix.testBalloon)
+    alias(libs.plugins.org.jetbrains.kotlin.multiplatform) apply false
+    alias(libs.plugins.org.jetbrains.kotlin.android) apply false
+    alias(libs.plugins.com.gradleup.tapmoc) apply false
+    alias(libs.plugins.org.jetbrains.kotlin.plugin.power.assert) apply false
+    alias(libs.plugins.de.infix.testBalloon) apply false
+    alias(libs.plugins.com.android.application) apply false
+    alias(libs.plugins.com.android.kotlin.multiplatform.library) apply false
 }
 
-tapmoc {
-    java(project.versionFromCatalog("jdk").toInt())
-    kotlin(project.versionFromCatalog("org.jetbrains.kotlin"))
-}
-
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-parameters")
-    }
-
-    jvm {
-        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
-        binaries {
-            executable {
-                mainClass.set("MainKt")
-            }
-        }
-    }
-
-    linuxX64()
-
-    js {
-        nodejs()
-        browser()
-    }
-
-    wasmJs {
-        nodejs()
-        browser()
-    }
-
-    wasmWasi {
-        nodejs()
-    }
-
-    sourceSets {
-        commonMain {
-            dependencies {
-            }
-        }
-
-        commonTest {
-            dependencies {
-                implementation(libs.de.infix.testBalloon.framework.core)
-                implementation(kotlin("test"))
-            }
-        }
-    }
-}
-
-fun Project.versionFromCatalog(alias: String): String =
-    the<VersionCatalogsExtension>().named("libs").findVersion(alias).get().displayName
+println("Using Gradle version: ${gradle.gradleVersion}")

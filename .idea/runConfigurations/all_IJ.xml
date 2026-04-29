@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="all IJ" type="CompoundRunConfigurationType">
+    <toRun name=":android [Device]" type="AndroidTestRunConfigurationType" />
+    <toRun name=":multiplatform-library-with-android [Device]" type="AndroidTestRunConfigurationType" />
+    <toRun name=":android:testDebugUnitTest" type="GradleRunConfiguration" />
+    <toRun name=":multiplatform-library-with-android:jvmTest" type="GradleRunConfiguration" />
+    <toRun name=":multiplatform:allTests" type="GradleRunConfiguration" />
+    <method v="2" />
+  </configuration>
+</component>

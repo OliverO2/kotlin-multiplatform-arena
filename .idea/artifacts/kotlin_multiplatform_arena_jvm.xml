@@ -1,8 +1,6 @@
 <component name="ArtifactManager">
   <artifact type="jar" name="kotlin-multiplatform-arena-jvm">
     <output-path>$PROJECT_DIR$/build/libs</output-path>
-    <root id="archive" name="kotlin-multiplatform-arena-jvm.jar">
-      <element id="module-output" name="kotlin-multiplatform-arena.jvmMain" />
-    </root>
+    <root id="archive" name="kotlin-multiplatform-arena-jvm.jar" />
   </artifact>
 </component>
