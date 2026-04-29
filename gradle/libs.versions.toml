@@ -2,29 +2,62 @@
 
 [versions]
 
+# https://developer.android.com/build/releases/gradle-plugin
+# https://developer.android.com/studio/releases#android_gradle_plugin_and_android_studio_compatibility
+# https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-compatibility-guide.html#version-compatibility
+android-gradle-plugin = "8.13.2"
+
+# https://developer.android.com/build#android_sdk_settings
+android-compileSdk = "36"
+android-minSdk = "26"
+android-targetSdk = "36"
+
+# https://developer.android.com/jetpack/androidx/versions/all-channel
+androidx-test = "1.7.0"
+
 # Target JDK version for Kotlin and Java compilations
 jdk = "11"
 
-de-infix-testBalloon = "0.8.4-K2.4.0-Beta1"
+# https://github.com/junit-team/junit4/releases
+junit-junit4 = "4.13.2"
+
+# https://github.com/GradleUp/Tapmoc/releases
+com-gradleup-tapmoc = "0.4.2"
+
+de-infix-testBalloon = "0.8.5-dev18-K2.4.0-Beta2-SNAPSHOT"
 
 # https://github.com/JetBrains/kotlin/releases
-# Check Compose Multiplatform compatibility before upgrading the Kotlin version:
-# https://github.com/JetBrains/compose-jb/blob/master/VERSIONING.md#kotlin-compatibility
 org-jetbrains-kotlin = "2.4.0-Beta2"
+
+# https://github.com/junit-team/junit5/releases
+org-junit-jupiter = "6.0.3"
+org-junit-jupiter-jdk = "17"
 
 [libraries]
 
+androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidx-test" }
+
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidx-test" }
+
 de-infix-testBalloon-framework-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "de-infix-testBalloon" }
+
+# https://github.com/junit-team/junit4
+junit-junit4 = { module = "junit:junit", version.ref = "junit-junit4" }
+
+org-junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "org-junit-jupiter" }
 
 [plugins]
 
-# https://github.com/GradleUp/Tapmoc/releases
-com-gradleup-tapmoc = "com.gradleup.tapmoc:0.4.0"
+com-android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
+
+com-android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "android-gradle-plugin" }
+
+com-gradleup-tapmoc = { id = "com.gradleup.tapmoc", version.ref = "com-gradleup-tapmoc" }
 
 de-infix-testBalloon = { id = "de.infix.testBalloon", version.ref = "de-infix-testBalloon" }
+
+org-jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "org-jetbrains-kotlin" }
 
 org-jetbrains-kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "org-jetbrains-kotlin" }
 
 org-jetbrains-kotlin-plugin-power-assert = { id = "org.jetbrains.kotlin.plugin.power-assert", version.ref = "org-jetbrains-kotlin" }
-
-org-jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "org-jetbrains-kotlin" }
