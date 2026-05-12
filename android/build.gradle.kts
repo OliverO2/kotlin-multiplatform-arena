@@ -59,6 +59,6 @@ dependencies {
     testImplementation(libs.junit.junit4)
     testImplementation(libs.androidx.test.core)
 
-    implementation(libs.de.infix.testBalloon.framework.core)
+    androidTestImplementation(libs.de.infix.testBalloon.framework.core)
     androidTestImplementation(libs.androidx.test.runner)
 }
