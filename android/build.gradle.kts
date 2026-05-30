@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.com.android.application)
     alias(libs.plugins.org.jetbrains.kotlin.android)
+    id("com.google.devtools.ksp") version "2.3.4"
+    id("androidx.room") version "2.8.4"
     alias(libs.plugins.de.infix.testBalloon)
     alias(libs.plugins.com.gradleup.tapmoc)
 }
@@ -41,6 +43,10 @@ android {
         }
     }
 
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1,LICENSE*.md}"
@@ -61,4 +67,9 @@ dependencies {
 
     androidTestImplementation(libs.de.infix.testBalloon.framework.core)
     androidTestImplementation(libs.androidx.test.runner)
+
+    @Suppress("ktlint:standard:property-naming", "LocalVariableName")
+    val room_version = "2.8.4"
+    implementation("androidx.room:room-runtime:${room_version}")
+    ksp("androidx.room:room-compiler:$room_version")
 }
