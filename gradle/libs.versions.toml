@@ -5,7 +5,7 @@
 # https://developer.android.com/build/releases/gradle-plugin
 # https://developer.android.com/studio/releases#android_gradle_plugin_and_android_studio_compatibility
 # https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-compatibility-guide.html#version-compatibility
-android-gradle-plugin = "8.13.2"
+android-gradle-plugin = "9.2.0"
 
 # https://developer.android.com/build#android_sdk_settings
 android-compileSdk = "36"

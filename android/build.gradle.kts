@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.com.android.application)
-    alias(libs.plugins.org.jetbrains.kotlin.android)
     alias(libs.plugins.de.infix.testBalloon)
     alias(libs.plugins.com.gradleup.tapmoc)
 }

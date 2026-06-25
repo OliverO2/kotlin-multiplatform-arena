@@ -26,18 +26,22 @@ kotlin {
 
     linuxX64()
 
-    js {
-        nodejs()
-        browser()
-    }
+    val useJsAndWasm = true
 
-    wasmJs {
-        nodejs()
-        browser()
-    }
+    if (useJsAndWasm) {
+        js {
+            nodejs()
+            browser()
+        }
 
-    wasmWasi {
-        nodejs()
+        wasmJs {
+            nodejs()
+            browser()
+        }
+
+        wasmWasi {
+            nodejs()
+        }
     }
 
     sourceSets {
