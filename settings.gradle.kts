@@ -22,7 +22,6 @@ fun RepositoryHandler.commonRepositories() {
 
 rootProject.name = "kotlin-multiplatform-arena"
 
-include(":multiplatform")
-include(":multiplatform-library-with-android")
-include(":android")
-include(":jvm")
+include(":base")
+include(":dependent1")
+include(":dependent2")
