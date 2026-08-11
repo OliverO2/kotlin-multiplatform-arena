@@ -2,6 +2,12 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <bytecodeTargetLevel target="21">
+      <module name="kotlin-multiplatform-arena.base.main" target="11" />
+      <module name="kotlin-multiplatform-arena.base.test" target="11" />
+      <module name="kotlin-multiplatform-arena.dependent1.main" target="11" />
+      <module name="kotlin-multiplatform-arena.dependent1.test" target="11" />
+      <module name="kotlin-multiplatform-arena.dependent2.main" target="11" />
+      <module name="kotlin-multiplatform-arena.dependent2.test" target="11" />
       <module name="kotlin-multiplatform-arena.jvmMain" target="11" />
       <module name="kotlin-multiplatform-arena.jvmTest" target="11" />
     </bytecodeTargetLevel>
