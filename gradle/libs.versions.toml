@@ -5,12 +5,12 @@
 # https://developer.android.com/build/releases/gradle-plugin
 # https://developer.android.com/studio/releases#android_gradle_plugin_and_android_studio_compatibility
 # https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-compatibility-guide.html#version-compatibility
-android-gradle-plugin = "9.3.1"
+android-gradle-plugin = "9.1.0"
 
 # https://developer.android.com/build#android_sdk_settings
-android-compileSdk = "37"
+android-compileSdk = "36"
 android-minSdk = "26"
-android-targetSdk = "37"
+android-targetSdk = "36"
 
 # https://developer.android.com/jetpack/androidx/versions/all-channel
 androidx-test = "1.7.0"

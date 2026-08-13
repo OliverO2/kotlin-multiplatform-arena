@@ -5,5 +5,8 @@
       <entry key="MermaidLanguageExtension" value="true" />
       <entry key="PlantUMLLanguageExtension" value="false" />
     </enabledExtensions>
+    <option name="previewPanelProviderInfo">
+      <ProviderInfo name="Compose (experimental)" className="com.intellij.markdown.compose.preview.ComposePanelProvider" />
+    </option>
   </component>
 </project>
