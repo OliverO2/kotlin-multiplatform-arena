@@ -8,8 +8,14 @@
       <module name="kotlin-multiplatform-arena.dependent1.test" target="11" />
       <module name="kotlin-multiplatform-arena.dependent2.main" target="11" />
       <module name="kotlin-multiplatform-arena.dependent2.test" target="11" />
+      <module name="kotlin-multiplatform-arena.jvm.main" target="11" />
+      <module name="kotlin-multiplatform-arena.jvm.test" target="11" />
       <module name="kotlin-multiplatform-arena.jvmMain" target="11" />
       <module name="kotlin-multiplatform-arena.jvmTest" target="11" />
+      <module name="kotlin-multiplatform-arena.multiplatform-library-with-android.jvmMain" target="17" />
+      <module name="kotlin-multiplatform-arena.multiplatform-library-with-android.jvmTest" target="17" />
+      <module name="kotlin-multiplatform-arena.multiplatform.jvmMain" target="11" />
+      <module name="kotlin-multiplatform-arena.multiplatform.jvmTest" target="11" />
     </bytecodeTargetLevel>
   </component>
 </project>

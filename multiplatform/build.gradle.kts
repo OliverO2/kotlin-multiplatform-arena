@@ -15,17 +15,6 @@ tapmoc {
 }
 
 kotlin {
-    jvm {
-        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
-        binaries {
-            executable {
-                mainClass.set("MainKt")
-            }
-        }
-    }
-
-    linuxX64()
-
     js {
         nodejs()
         browser()
