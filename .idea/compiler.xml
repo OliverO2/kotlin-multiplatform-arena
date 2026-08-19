@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="21">
+    <bytecodeTargetLevel target="17">
       <module name="kotlin-multiplatform-arena.base.main" target="11" />
       <module name="kotlin-multiplatform-arena.base.test" target="11" />
       <module name="kotlin-multiplatform-arena.dependent1.main" target="11" />
