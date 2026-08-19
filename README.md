@@ -14,3 +14,18 @@ Require stack:
 - /home/oliver/Repositories/experimental/Kotlin/Issues/kotlin-multiplatform-arena/build/js/node_modules/karma/bin/karma
 > Task :multiplatform:jsBrowserTest FAILED
 ```
+
+### Follow-up 1
+
+* `./gradlew kotlinUpgradePackageLock kotlinWasmUpgradePackageLock`
+
+No change in package lock files.
+
+### Follow-up 2
+
+* Remove directory `kotlin-js-store`
+* `./gradlew clean`
+* `./gradlew kotlinUpgradePackageLock kotlinWasmUpgradePackageLock`
+* `./gradlew clean :multiplatform:jsBrowserTest`
+
+Works.
