@@ -3,6 +3,7 @@
     <toRun name=":android [Device]" type="AndroidTestRunConfigurationType" />
     <toRun name=":multiplatform-library-with-android [Device]" type="AndroidTestRunConfigurationType" />
     <toRun name=":android:testDebugUnitTest (files)" type="GradleRunConfiguration" />
+    <toRun name=":jvm-included-build:test (files)" type="GradleRunConfiguration" />
     <toRun name=":multiplatform-library-with-android:jvmTest (files)" type="GradleRunConfiguration" />
     <toRun name=":multiplatform:allTests (files )" type="GradleRunConfiguration" />
     <method v="2" />

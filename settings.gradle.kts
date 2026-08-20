@@ -25,4 +25,5 @@ rootProject.name = "kotlin-multiplatform-arena"
 include(":multiplatform")
 include(":multiplatform-library-with-android")
 include(":android")
-include(":jvm")
+
+includeBuild("jvm-included-build")
