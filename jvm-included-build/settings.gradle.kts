@@ -22,6 +22,7 @@ fun RepositoryHandler.commonRepositories() {
     mavenCentral()
     maven("https://packages.jetbrains.team/maven/p/kt/bootstrap")
     google()
+    maven("https://central.sonatype.com/repository/maven-snapshots/")
 }
 
 rootProject.name = rootDir.name

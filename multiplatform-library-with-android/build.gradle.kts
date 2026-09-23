@@ -1,5 +1,3 @@
-import tapmoc.Severity
-
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.multiplatform)
     alias(libs.plugins.com.android.kotlin.multiplatform.library)
@@ -10,8 +8,7 @@ plugins {
 tapmoc {
     java(libs.versions.jdk.get().toInt().coerceAtLeast(libs.versions.org.junit.jupiter.jdk.get().toInt()))
     kotlin(libs.versions.org.jetbrains.kotlin.get())
-
-    checkDependencies(Severity.ERROR)
+    checkDependencies()
 }
 
 kotlin {

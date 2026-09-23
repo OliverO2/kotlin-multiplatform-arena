@@ -11,6 +11,7 @@
       <option name="taskNames">
         <list>
           <option value="clean" />
+          <option value=":jvm-included-build:clean" />
         </list>
       </option>
       <option name="vmOptions" />

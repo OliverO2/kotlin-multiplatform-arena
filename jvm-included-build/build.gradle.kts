@@ -10,6 +10,7 @@ plugins {
 tapmoc {
     java(libs.versions.jdk.get().toInt())
     kotlin(libs.versions.org.jetbrains.kotlin.get())
+    checkDependencies()
 }
 
 dependencies {

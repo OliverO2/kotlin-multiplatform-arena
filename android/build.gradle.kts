@@ -1,5 +1,3 @@
-import de.infix.testBalloon.framework.shared.internal.DebugLevel
-
 plugins {
     alias(libs.plugins.com.android.application)
     alias(libs.plugins.org.jetbrains.kotlin.android)
@@ -10,6 +8,7 @@ plugins {
 tapmoc {
     java(libs.versions.jdk.get().toInt())
     kotlin(libs.versions.org.jetbrains.kotlin.get())
+    checkDependencies()
 }
 
 android {
@@ -63,18 +62,4 @@ dependencies {
 
     androidTestImplementation(libs.de.infix.testBalloon.framework.core)
     androidTestImplementation(libs.androidx.test.runner)
-}
-
-afterEvaluate {
-    val generateTestBalloonEntryPoint = tasks.named("generateTestBalloonEntryPoint")
-    for (taskName in listOf(
-        "lintAnalyzeDebugUnitTest",
-        "lintAnalyzeDebugAndroidTest",
-        "generateDebugUnitTestLintModel",
-        "generateDebugAndroidTestLintModel"
-    )) {
-        tasks.named(taskName) {
-            dependsOn(generateTestBalloonEntryPoint)
-        }
-    }
 }
