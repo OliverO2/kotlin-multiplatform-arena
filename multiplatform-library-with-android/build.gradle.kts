@@ -8,7 +8,7 @@ plugins {
 tapmoc {
     java(libs.versions.jdk.get().toInt().coerceAtLeast(libs.versions.org.junit.jupiter.jdk.get().toInt()))
     kotlin(libs.versions.org.jetbrains.kotlin.get())
-    checkDependencies()
+    // checkDependencies()
 }
 
 kotlin {

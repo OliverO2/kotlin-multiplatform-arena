@@ -19,6 +19,7 @@ fun RepositoryHandler.commonRepositories() {
     maven("https://packages.jetbrains.team/maven/p/kt/bootstrap")
     google()
     maven("https://central.sonatype.com/repository/maven-snapshots/")
+    maven("https://storage.googleapis.com/gradleup/m2/")
 }
 
 rootProject.name = "kotlin-multiplatform-arena"
